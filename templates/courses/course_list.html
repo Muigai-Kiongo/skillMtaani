@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Training Programs - Dawanks{% endblock %}
+
+{% block content %}
+
+<section class="relative bg-dark-950 text-white py-20 border-b-4 border-primary-600 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-900/20 to-transparent"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-pulse"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex items-center justify-between">
+            <div class="animate-slide-down">
+                <nav class="flex items-center gap-2 text-sm text-gray-400 mb-6 font-semibold uppercase tracking-wider">
+                    <a href="{% url 'core:landing_page' %}" class="hover:text-primary-400 transition-colors">Home</a>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    <span class="text-white">Courses</span>
+                </nav>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-4 tracking-tight">
+                    Training <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600">Programs</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-2xl font-light">Master automotive skills with industry-certified courses taught by leading experts.</p>
+            </div>
+            <div class="hidden md:block animate-slide-down" style="animation-delay: 0.1s;">
+                <div class="w-32 h-32 bg-dark-900 border border-dark-700 rounded-3xl flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.5)] transform rotate-3">
+                    <i class="fa-solid fa-graduation-cap text-6xl text-primary-500"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-4 md:p-6 mb-12 border border-gray-100">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1">
+                    <div class="relative group">
+                        <input type="text" 
+                               placeholder="Search courses..." 
+                               class="w-full bg-gray-50 text-dark-900 border border-gray-200 rounded-xl px-6 py-3.5 pl-12 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all font-medium">
+                        <i class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-primary-600 transition-colors"></i>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <select class="w-full md:w-auto appearance-none bg-gray-50 text-dark-900 border border-gray-200 rounded-xl px-6 py-3.5 pr-10 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 font-semibold transition-all cursor-pointer">
+                        <option>All Categories</option>
+                        <option>Engine Systems</option>
+                        <option>Electrical</option>
+                        <option>Transmission</option>
+                        <option>Diagnostics</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                </div>
+                
+                <button class="bg-dark-950 hover:bg-primary-600 text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-filter"></i> Filter
+                </button>
+            </div>
+        </div>
+
+        {% if object_list %}
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-gray-200">
+            <div class="text-dark-600 font-medium">
+                Showing <span class="font-black text-dark-900">{{ object_list|length }}</span> training programs
+            </div>
+        </div>
+        {% endif %}
+
+        {% if object_list %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-10">
+            {% for course in object_list %}
+            <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col h-full transform hover:-translate-y-2">
+                <div class="relative h-56 overflow-hidden bg-dark-100">
+                    {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" 
+                             alt="{{ course.title }}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&h=400&fit=crop" 
+                             alt="{{ course.title }}" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% endif %}
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent opacity-80"></div>
+                    
+                    <div class="absolute top-4 left-4 flex flex-col gap-2">
+                        <span class="bg-white/90 backdrop-blur text-dark-900 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-layer-group text-primary-600 mr-1"></i> {{ course.modules.count }} Modules
+                        </span>
+                    </div>
+                    
+                    <div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+                        <div class="text-white">
+                            <div class="font-bold flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-accent-600 flex items-center justify-center text-xs border border-white shadow-sm">
+                                    {{ course.owner.username|slice:":1"|upper }}
+                                </div>
+                                <span class="text-sm font-medium drop-shadow-md">{{ course.owner.get_full_name|default:course.owner.username }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 flex flex-col flex-grow">
+                    <h3 class="text-xl font-black text-dark-900 mb-3 group-hover:text-primary-600 transition-colors line-clamp-2 leading-tight">
+                        {{ course.title }}
+                    </h3>
+                    
+                    <p class="text-sm text-dark-500 mb-6 line-clamp-3 leading-relaxed flex-grow">
+                        {{ course.description }}
+                    </p>
+                    
+                    <div class="flex items-center gap-4 mb-6 text-xs font-bold text-dark-400 uppercase tracking-wide">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-primary-500"></i> Self-Paced</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-signal text-accent-500"></i> All Levels</span>
+                    </div>
+                    
+                    <a href="{% url 'course_detail' course.slug %}" 
+                       class="w-full text-center bg-gray-50 text-dark-700 hover:bg-primary-600 hover:text-white border border-gray-200 hover:border-primary-600 font-bold py-3.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-sm group-hover:shadow-md">
+                        View Details
+                        <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        {% if is_paginated %}
+        <div class="mt-16 flex justify-center gap-2">
+            {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="w-10 h-10 flex items-center justify-center bg-white border border-gray-200 rounded-lg font-bold text-dark-700 hover:border-primary-500 hover:text-primary-600 transition-all shadow-sm">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+            </a>
+            {% endif %}
+            
+            <div class="flex items-center gap-2">
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <span class="w-10 h-10 flex items-center justify-center bg-primary-600 shadow-md shadow-primary-600/30 text-white rounded-lg font-bold">{{ num }}</span>
+                    {% else %}
+                        <a href="?page={{ num }}" class="w-10 h-10 flex items-center justify-center bg-white border border-gray-200 rounded-lg font-bold text-dark-700 hover:border-primary-500 hover:text-primary-600 transition-all shadow-sm">
+                            {{ num }}
+                        </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="w-10 h-10 flex items-center justify-center bg-white border border-gray-200 rounded-lg font-bold text-dark-700 hover:border-primary-500 hover:text-primary-600 transition-all shadow-sm">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        
+        <div class="text-center py-24 bg-white rounded-3xl shadow-sm border border-dashed border-gray-300 max-w-3xl mx-auto mt-8">
+            <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-book-open text-5xl text-gray-400"></i>
+            </div>
+            <h3 class="text-3xl font-black text-dark-900 mb-4 tracking-tight">No Programs Found</h3>
+            <p class="text-dark-500 text-lg mb-8 font-medium">We couldn't find any courses matching your criteria right now.</p>
+            <a href="{% url 'core:landing_page' %}" 
+               class="inline-flex items-center justify-center gap-2 bg-dark-950 hover:bg-dark-800 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg transform hover:-translate-y-1">
+                <i class="fa-solid fa-arrow-left"></i>
+                Return Home
+            </a>
+        </div>
+        {% endif %}
+        
+    </div>
+</section>
+
+{% if object_list %}
+<section class="bg-primary-600 text-white py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-700 to-primary-600"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <h2 class="text-3xl md:text-5xl font-black text-white mb-6 tracking-tight">
+            Need a custom curriculum?
+        </h2>
+        <p class="text-xl text-primary-100 mb-10 font-medium">
+            We provide specialized, tailored automotive training for corporate teams and large workshops.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#" class="inline-flex items-center justify-center gap-3 bg-white text-primary-700 hover:bg-gray-50 px-8 py-4 rounded-xl font-bold transition-all shadow-xl transform hover:-translate-y-1 text-lg">
+                <i class="fa-solid fa-phone"></i>
+                Contact Sales
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

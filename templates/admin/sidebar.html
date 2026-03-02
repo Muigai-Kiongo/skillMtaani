@@ -1,0 +1,22 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block sidebar_content %}
+{{ block.super }}
+
+<!-- Quick Stats in Sidebar -->
+<div class="sidebar-stats">
+    <div class="stat-item">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-value">{{ total_users|default:"0" }}</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-label">Active Courses</span>
+        <span class="stat-value">{{ published_courses|default:"0" }}</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-label">Enrollments</span>
+        <span class="stat-value">{{ active_enrollments|default:"0" }}</span>
+    </div>
+</div>
+{% endblock %}

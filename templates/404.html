@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Page Not Found - 404{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="error-template">
+                <h1 class="display-1">404</h1>
+                <h2>Oops! Page Not Found</h2>
+                <div class="error-details mb-4">
+                    Sorry, the page you're looking for doesn't exist!
+                </div>
+                <div class="error-actions">
+                    <a href="{% url 'core:landing_page' %}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-home"></i> Take Me Home
+                    </a>
+                    <a href="{% url 'courses:course_list' %}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-book"></i> Browse Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

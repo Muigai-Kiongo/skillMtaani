@@ -1,0 +1,258 @@
+/* ============================================
+   Dawanks Admin Custom Styles
+   Primary: #3b82f6 (Blue)
+   Accent: #ef4444 (Red)
+   Dark: #1e293b
+   ============================================ */
+
+/* Header Styling */
+#header {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border-bottom: 4px solid #1d4ed8 !important;
+}
+
+#branding h1 {
+    color: white !important;
+    font-weight: 800 !important;
+    font-size: 28px !important;
+}
+
+/* Module Headers */
+.module h2, 
+.module caption {
+    background: #3b82f6 !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 12px 15px !important;
+    border-radius: 6px 6px 0 0 !important;
+}
+
+/* Buttons */
+.button, 
+input[type=submit], 
+input[type=button], 
+.submit-row input,
+a.button {
+    background: #3b82f6 !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    color: white !important;
+    transition: all 0.3s ease !important;
+}
+
+.button:hover, 
+input[type=submit]:hover, 
+input[type=button]:hover,
+a.button:hover {
+    background: #2563eb !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+/* Primary/Default Buttons */
+.button.default, 
+input[type=submit].default, 
+.submit-row input.default {
+    background: #10b981 !important;
+}
+
+.button.default:hover,
+input[type=submit].default:hover {
+    background: #059669 !important;
+}
+
+/* Delete Buttons */
+.deletelink,
+.button.deletelink,
+a.deletelink {
+    background: #ef4444 !important;
+}
+
+.deletelink:hover,
+.button.deletelink:hover {
+    background: #dc2626 !important;
+}
+
+/* Links */
+a:link, 
+a:visited {
+    color: #3b82f6 !important;
+    text-decoration: none !important;
+}
+
+a:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+    background: #1e293b !important;
+    padding: 12px 20px !important;
+    border-radius: 6px !important;
+    margin-bottom: 20px !important;
+}
+
+.breadcrumbs a {
+    color: #3b82f6 !important;
+}
+
+.breadcrumbs a:hover {
+    color: #60a5fa !important;
+}
+
+/* Submit Row */
+.submit-row {
+    background: #f8fafc !important;
+    padding: 15px 20px !important;
+    border-radius: 0 0 6px 6px !important;
+    border-top: 2px solid #e2e8f0 !important;
+}
+
+/* Tables */
+table thead th {
+    background: #f1f5f9 !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+tr:hover {
+    background: #f8fafc !important;
+}
+
+/* Action Checkboxes */
+.action-checkbox {
+    accent-color: #3b82f6 !important;
+}
+
+/* Messages */
+.messagelist li {
+    border-radius: 6px !important;
+    margin-bottom: 10px !important;
+}
+
+.messagelist .success {
+    background: #10b981 !important;
+    border-left: 4px solid #059669 !important;
+}
+
+.messagelist .error {
+    background: #ef4444 !important;
+    border-left: 4px solid #dc2626 !important;
+}
+
+.messagelist .warning {
+    background: #f59e0b !important;
+    border-left: 4px solid #d97706 !important;
+}
+
+/* Change List Filters */
+#changelist-filter {
+    background: #f8fafc !important;
+    border-left: 3px solid #3b82f6 !important;
+}
+
+#changelist-filter h2 {
+    background: #3b82f6 !important;
+    color: white !important;
+    padding: 10px 15px !important;
+}
+
+#changelist-filter h3 {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+/* Search Bar */
+#changelist-search input[type="text"] {
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    padding: 10px 15px !important;
+    transition: border 0.3s ease !important;
+}
+
+#changelist-search input[type="text"]:focus {
+    border-color: #3b82f6 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Dashboard Modules */
+.dashboard .module table {
+    border-radius: 6px !important;
+    overflow: hidden !important;
+}
+
+/* Forms */
+.form-row {
+    padding: 15px 0 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Help Text */
+.help {
+    color: #64748b !important;
+    font-size: 13px !important;
+}
+
+/* Required Fields */
+.required label:after {
+    content: " *";
+    color: #ef4444 !important;
+    font-weight: bold !important;
+}
+
+/* Fieldsets */
+.module.aligned .form-row label {
+    font-weight: 600 !important;
+    color: #1e293b !important;
+}
+
+/* Cards/Modules */
+.module {
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Pagination */
+.paginator {
+    border-radius: 6px !important;
+    background: #f8fafc !important;
+    padding: 10px !important;
+}
+
+.paginator a:link,
+.paginator a:visited {
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+    margin: 0 2px !important;
+}
+
+.paginator a:hover {
+    background: #3b82f6 !important;
+    color: white !important;
+    border-color: #3b82f6 !important;
+}
+
+.paginator .this-page {
+    background: #3b82f6 !important;
+    color: white !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #header {
+        padding: 15px !important;
+    }
+    
+    #branding h1 {
+        font-size: 22px !important;
+    }
+}

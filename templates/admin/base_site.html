@@ -1,0 +1,170 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    /* Force sidebar to be visible and fixed */
+    body:not(.sidebar-collapse) .main-sidebar,
+    body.sidebar-open .main-sidebar {
+        margin-left: 0 !important;
+    }
+    
+    .main-sidebar {
+        position: fixed !important;
+        background: #1e293b !important;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        display: block !important;
+        visibility: visible !important;
+    }
+    
+    /* Ensure content shifts for sidebar */
+    .content-wrapper,
+    .main-header {
+        margin-left: 250px !important;
+    }
+    
+    /* Brand logo area */
+    .brand-link {
+        background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+        border-bottom: 2px solid #1d4ed8 !important;
+        padding: 20px !important;
+    }
+    
+    .brand-text {
+        color: white !important;
+        font-weight: 800 !important;
+        font-size: 18px !important;
+    }
+    
+    /* Sidebar menu */
+    .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link {
+        color: #cbd5e1 !important;
+        border-left: 3px solid transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link:hover {
+        background: rgba(59, 130, 246, 0.1) !important;
+        color: white !important;
+        border-left-color: #3b82f6;
+    }
+    
+    .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active {
+        background: rgba(59, 130, 246, 0.2) !important;
+        color: white !important;
+        border-left-color: #3b82f6;
+        font-weight: 600;
+    }
+    
+    /* Sidebar section headers */
+    .nav-header {
+        color: #94a3b8 !important;
+        font-size: 11px !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+        padding: 10px 20px !important;
+    }
+    
+    /* Sidebar icons */
+    .nav-icon {
+        color: #cbd5e1 !important;
+        font-size: 16px;
+    }
+    
+    .nav-link.active .nav-icon {
+        color: white !important;
+    }
+    
+    /* Content wrapper */
+    .content-wrapper {
+        background: #f8fafc !important;
+        min-height: 100vh;
+    }
+    
+    /* Top navbar */
+    .main-header.navbar {
+        background: white !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+    }
+    
+    /* Scrollbar for sidebar */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .sidebar::-webkit-scrollbar-track {
+        background: #0f172a;
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 3px;
+    }
+    
+    /* Card styling */
+    .card {
+        border-radius: 12px !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+        border: none !important;
+    }
+    
+    .card-header {
+        background: white !important;
+        border-bottom: 2px solid #e2e8f0 !important;
+        font-weight: 600 !important;
+    }
+    
+    /* Small boxes */
+    .small-box {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    }
+    
+    /* Info boxes */
+    .info-box {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+        min-height: 120px;
+    }
+    
+    /* Buttons */
+    .btn-primary {
+        background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    }
+    
+    /* Collapse arrow for submenus */
+    .sidebar .nav-treeview {
+        background: rgba(0,0,0,0.1);
+    }
+    
+    .sidebar .nav-treeview > .nav-item > .nav-link {
+        padding-left: 50px;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+        .content-wrapper,
+        .main-header {
+            margin-left: 0 !important;
+        }
+        
+        body.sidebar-collapse .main-sidebar {
+            margin-left: -250px;
+        }
+        
+        body.sidebar-open .main-sidebar {
+            margin-left: 0;
+        }
+    }
+</style>
+{% endblock %}

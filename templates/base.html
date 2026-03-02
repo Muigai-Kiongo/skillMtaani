@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dawanks Training Institute - Professional Technical & Digital Training">
+    <meta name="keywords" content="training, digital skills, technical training, tech courses, online learning">
+    <title>{% block title %}Dawanks Training Institute - Excellence in Education{% endblock %}</title>
+    
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+                            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+                            800: '#1e40af', 900: '#1e3a8a',
+                        },
+                        'accent': {
+                            50: '#fef2f2', 100: '#fee2e2', 200: '#fecaca', 300: '#fca5a5',
+                            400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c',
+                            800: '#991b1b', 900: '#7f1d1d',
+                        },
+                        'dark': {
+                            50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
+                            400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
+                            800: '#1e293b', 900: '#0f172a', 950: '#020617',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Very light gray for better contrast with white cards */
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.active {
+            max-height: 700px;
+        }
+        
+        /* Dropdown menu */
+        .dropdown-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Utility Animations */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-down {
+            animation: slideDown 0.4s ease-out forwards;
+        }
+        
+        /* Active nav link styles */
+        .nav-active {
+            color: #2563eb !important;
+            background-color: #eff6ff !important;
+            font-weight: 700 !important;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        /* Glassmorphism navbar effect */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+    
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('active');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+        
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-button');
+            if (menu && button && !menu.contains(event.target) && !button.contains(event.target)) {
+                menu.classList.remove('active');
+                document.getElementById('menu-icon').classList.add('fa-bars');
+                document.getElementById('menu-icon').classList.remove('fa-xmark');
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss Django messages smoothly
+            document.querySelectorAll('.auto-dismiss').forEach(function(message) {
+                setTimeout(function() {
+                    message.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    message.style.opacity = '0';
+                    message.style.transform = 'translateY(-10px)';
+                    setTimeout(function() { message.remove(); }, 400);
+                }, 4000);
+            });
+            
+            // Auto-highlight active navigation links based on URL
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.nav-link').forEach(function(link) {
+                if (link.getAttribute('href') === currentPath || 
+                   (currentPath.startsWith(link.getAttribute('href')) && link.getAttribute('href') !== '/')) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scroll-top');
+            if (scrollTop) {
+                scrollTop.style.opacity = window.pageYOffset > 400 ? '1' : '0';
+                scrollTop.style.pointerEvents = window.pageYOffset > 400 ? 'auto' : 'none';
+            }
+        });
+    </script>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="text-dark-900 flex flex-col min-h-screen">
+
+    <div class="bg-dark-950 text-gray-300 py-2 border-b-2 border-primary-600 hidden sm:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center text-xs font-medium tracking-wide">
+                <div class="flex items-center gap-6">
+                    <a href="mailto:training@dawanauto.com" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i class="fa-solid fa-envelope text-primary-500"></i> training@dawankauto.com
+                    </a>
+                    <a href="tel:+254714986795" class="flex items-center gap-2 hover:text-white transition-colors">
+                        <i class="fa-solid fa-phone text-primary-500"></i> +254 714 986 795
+                    </a>
+                </div>
+                <div class="flex items-center gap-5">
+                    <a href="#" class="hover:text-primary-400 transition-transform transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-primary-400 transition-transform transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-primary-400 transition-transform transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-accent-500 transition-transform transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="glass-nav shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                
+                <div class="flex items-center">
+                    <a href="{% url 'core:landing_page' %}" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 bg-primary-600 rounded-xl shadow-lg flex items-center justify-center group-hover:bg-primary-700 transition-all transform group-hover:-translate-y-1">
+                            <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-black text-dark-950 uppercase tracking-tight leading-none mb-1">Dawanks</div>
+                            <div class="text-[10px] text-accent-600 uppercase tracking-[0.2em] font-bold leading-none">Training Institute</div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="hidden lg:flex items-center gap-2">
+                    <a href="{% url 'core:landing_page' %}" class="nav-link px-4 py-2 text-sm font-semibold text-dark-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all border-b-2 border-transparent">
+                        Home
+                    </a>
+                    <a href="{% url 'course_list' %}" class="nav-link px-4 py-2 text-sm font-semibold text-dark-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all border-b-2 border-transparent">
+                        Discover Courses
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        {% if user.is_student %}
+                            <a href="{% url 'student_dashboard' %}" class="nav-link px-4 py-2 text-sm font-semibold text-dark-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all border-b-2 border-transparent">
+                                Dashboard
+                            </a>
+                            <a href="{% url 'my_courses' %}" class="nav-link px-4 py-2 text-sm font-semibold text-dark-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all border-b-2 border-transparent">
+                                My Learning
+                            </a>
+                        {% elif user.is_instructor %}
+                            <a href="{% url 'course_create' %}" class="nav-link px-4 py-2 text-sm font-semibold text-dark-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-all border-b-2 border-transparent">
+                                Create Course
+                            </a>
+                        {% endif %}
+                        
+                        {% if user.is_staff %}
+                            <a href="{% url 'admin_dashboard' %}" class="ml-2 px-4 py-2 text-sm font-bold text-accent-600 bg-accent-50 border border-accent-200 hover:bg-accent-600 hover:text-white rounded-lg transition-all shadow-sm flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i> Admin Panel
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+                <div class="hidden lg:flex items-center gap-4">
+                    {% if user.is_authenticated %}
+                        <div class="relative dropdown">
+                            <button class="flex items-center gap-3 px-3 py-2 border border-transparent rounded-xl hover:border-gray-200 hover:bg-white transition-all shadow-sm">
+                                {% if user.profile and user.profile.avatar %}
+                                    <img src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" class="w-10 h-10 rounded-full object-cover shadow-sm">
+                                {% else %}
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-600 to-primary-400 flex items-center justify-center text-white font-bold shadow-sm">
+                                        {{ user.username|slice:":1"|upper }}
+                                    </div>
+                                {% endif %}
+                                <div class="text-left hidden xl:block">
+                                    <div class="text-sm font-bold text-dark-900 leading-tight">{{ user.username }}</div>
+                                    <div class="text-[11px] font-semibold text-primary-600 uppercase tracking-wide">
+                                        {% if user.is_instructor %}Instructor{% elif user.is_student %}Student{% else %}User{% endif %}
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down text-gray-400 text-xs ml-1"></i>
+                            </button>
+                            
+                            <div class="dropdown-content absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-100 py-2 z-50 overflow-hidden">
+                                <div class="px-4 py-3 border-b border-gray-100 bg-gray-50 mb-2">
+                                    <p class="text-sm font-medium text-dark-900 truncate">{{ user.email }}</p>
+                                </div>
+                                
+                                {% if user.is_student %}
+                                    <a href="{% url 'student_dashboard' %}" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-dark-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
+                                        <i class="fa-solid fa-chart-pie w-5 text-center text-primary-500"></i> My Dashboard
+                                    </a>
+                                {% endif %}
+                                
+                                <a href="{% url 'profile' %}" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-dark-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
+                                    <i class="fa-solid fa-user-gear w-5 text-center text-primary-500"></i> Account Settings
+                                </a>
+                                
+                                <hr class="my-2 border-gray-100">
+                                
+                                <button onclick="if(confirm('Are you sure you want to log out?')) document.getElementById('logout-form').submit();" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-accent-600 hover:bg-accent-50 transition-colors">
+                                    <i class="fa-solid fa-right-from-bracket w-5 text-center"></i> Secure Logout
+                                </button>
+                                <form id="logout-form" action="{% url 'logout' %}" method="post" class="hidden">{% csrf_token %}</form>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="px-5 py-2.5 text-sm font-bold text-dark-700 hover:text-primary-600 transition-colors">
+                            Log in
+                        </a>
+                        <a href="{% url 'register' %}" class="px-6 py-2.5 bg-dark-950 hover:bg-primary-600 text-white text-sm font-bold rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Join for Free
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-button" onclick="toggleMobileMenu()" class="p-2 text-dark-900 hover:text-primary-600 focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu lg:hidden bg-white border-t shadow-inner absolute w-full z-40">
+            <div class="px-4 py-4 space-y-1">
+                <a href="{% url 'core:landing_page' %}" class="block px-4 py-3 text-dark-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-semibold transition-colors">Home</a>
+                <a href="{% url 'course_list' %}" class="block px-4 py-3 text-dark-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-semibold transition-colors">Discover Courses</a>
+                
+                {% if user.is_authenticated %}
+                    {% if user.is_student %}
+                        <a href="{% url 'student_dashboard' %}" class="block px-4 py-3 text-dark-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-semibold transition-colors">Student Dashboard</a>
+                        <a href="{% url 'my_courses' %}" class="block px-4 py-3 text-dark-700 hover:text-primary-600 hover:bg-primary-50 rounded-lg font-semibold transition-colors">My Learning</a>
+                    {% endif %}
+                    
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin_dashboard' %}" class="block px-4 py-3 text-accent-600 bg-accent-50 rounded-lg font-bold transition-colors border border-accent-100 mt-2">Admin Panel</a>
+                    {% endif %}
+
+                    <div class="border-t border-gray-100 pt-3 mt-3">
+                        <div class="px-4 py-2 flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold">
+                                {{ user.username|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold">{{ user.username }}</div>
+                                <div class="text-xs text-gray-500">{{ user.email }}</div>
+                            </div>
+                        </div>
+                        <a href="{% url 'profile' %}" class="block px-4 py-3 text-dark-600 hover:bg-gray-50 rounded-lg font-medium transition-colors"><i class="fas fa-cog w-5 text-gray-400"></i> Settings</a>
+                        <button onclick="if(confirm('Logout?')) document.getElementById('mobile-logout-form').submit();" class="w-full text-left block px-4 py-3 text-accent-600 hover:bg-accent-50 rounded-lg font-bold transition-colors">
+                            <i class="fas fa-sign-out-alt w-5"></i> Logout
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="border-t border-gray-100 pt-4 mt-2 flex flex-col gap-3">
+                        <a href="{% url 'login' %}" class="block w-full text-center px-4 py-3 text-dark-900 border border-gray-300 hover:bg-gray-50 rounded-lg font-bold transition-colors">Log In</a>
+                        <a href="{% url 'register' %}" class="block w-full text-center px-4 py-3 bg-primary-600 text-white rounded-lg font-bold shadow-md hover:bg-primary-700 transition-colors">Get Started Free</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 z-40 relative">
+        {% for message in messages %}
+            <div class="flex items-center p-4 mb-3 rounded-xl shadow-lg animate-slide-down auto-dismiss border
+                {% if message.tags == 'success' %}bg-white border-green-200
+                {% elif message.tags == 'error' %}bg-white border-accent-200
+                {% elif message.tags == 'warning' %}bg-white border-yellow-200
+                {% else %}bg-white border-primary-200{% endif %}">
+                
+                <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-4
+                    {% if message.tags == 'success' %}bg-green-100 text-green-600
+                    {% elif message.tags == 'error' %}bg-accent-100 text-accent-600
+                    {% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-600
+                    {% else %}bg-primary-100 text-primary-600{% endif %}">
+                    <i class="fa-solid text-lg
+                        {% if message.tags == 'success' %}fa-check
+                        {% elif message.tags == 'error' %}fa-exclamation
+                        {% elif message.tags == 'warning' %}fa-bolt
+                        {% else %}fa-info{% endif %}"></i>
+                </div>
+                
+                <span class="flex-1 text-sm font-semibold text-dark-800">{{ message }}</span>
+                
+                <button onclick="this.parentElement.remove()" class="ml-3 text-gray-400 hover:text-dark-900 transition-colors bg-gray-50 hover:bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="flex-grow bg-gray-50/30 pb-12">
+        {% block content %}{% endblock %}
+    </main>
+
+    <button id="scroll-top" onclick="scrollToTop()" class="fixed bottom-8 right-8 w-12 h-12 bg-dark-950 hover:bg-primary-600 text-white rounded-full shadow-2xl transition-all transform hover:-translate-y-2 z-50 flex items-center justify-center opacity-0 pointer-events-none duration-300 border-2 border-white">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer class="bg-dark-950 text-gray-400 pt-16 pb-8 border-t-4 border-accent-600 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
+                
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-accent-600 rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-black text-white tracking-tight">DAWANKS</div>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Empowering the next generation of professionals through cutting-edge digital platforms, hands-on training, and industry-recognized certifications.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 hover:bg-primary-600 text-white flex items-center justify-center transition-all transform hover:-translate-y-1"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 hover:bg-primary-400 text-white flex items-center justify-center transition-all transform hover:-translate-y-1"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 hover:bg-primary-700 text-white flex items-center justify-center transition-all transform hover:-translate-y-1"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-dark-800 hover:bg-accent-600 text-white flex items-center justify-center transition-all transform hover:-translate-y-1"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-2 lg:col-start-6">
+                    <h3 class="text-white font-bold mb-5 text-sm uppercase tracking-widest border-l-2 border-primary-500 pl-3">Explore</h3>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><a href="{% url 'core:landing_page' %}" class="hover:text-white hover:translate-x-1 inline-block transition-transform"><i class="fas fa-angle-right mr-2 text-primary-500"></i>Home</a></li>
+                        <li><a href="{% url 'course_list' %}" class="hover:text-white hover:translate-x-1 inline-block transition-transform"><i class="fas fa-angle-right mr-2 text-primary-500"></i>All Courses</a></li>
+                        <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-transform"><i class="fas fa-angle-right mr-2 text-primary-500"></i>About Us</a></li>
+                        <li><a href="#" class="hover:text-white hover:translate-x-1 inline-block transition-transform"><i class="fas fa-angle-right mr-2 text-primary-500"></i>Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-2">
+                    <h3 class="text-white font-bold mb-5 text-sm uppercase tracking-widest border-l-2 border-accent-500 pl-3">Support</h3>
+                    <ul class="space-y-3 text-sm font-medium">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <h3 class="text-white font-bold mb-5 text-sm uppercase tracking-widest border-l-2 border-primary-500 pl-3">Get in Touch</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3 bg-dark-900 p-3 rounded-lg border border-dark-800">
+                            <i class="fa-solid fa-envelope text-primary-500 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-gray-500 uppercase font-bold mb-1">Email Us</span>
+                                <a href="mailto:training@dawankauto.com" class="text-white hover:text-primary-400 font-medium">training@dawankauto.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-dark-900 p-3 rounded-lg border border-dark-800">
+                            <i class="fa-solid fa-phone text-primary-500 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-gray-500 uppercase font-bold mb-1">Call Us</span>
+                                <a href="tel:+254714986795" class="text-white hover:text-primary-400 font-medium">+254 714 986 795</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-medium">
+                <p>&copy; {% now "Y" %} <span class="text-white font-bold">Dawanks</span>Training Institute</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

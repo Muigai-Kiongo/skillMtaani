@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}My Dashboard - Dawanks Training Institute{% endblock %}
+
+{% block content %}
+
+<section class="bg-dark-950 text-white pt-12 pb-24 border-b border-dark-800 relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            
+            <div class="flex items-center gap-6">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-primary-500 rounded-full blur group-hover:blur-md transition-all opacity-50"></div>
+                    {% if user.profile.avatar %}
+                        <img src="{{ user.profile.avatar.url }}" 
+                             alt="{{ user.username }}" 
+                             class="relative w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-dark-900 object-cover z-10 shadow-xl">
+                    {% else %}
+                        <div class="relative w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-dark-900 bg-gradient-to-tr from-primary-600 to-primary-400 flex items-center justify-center text-white text-4xl font-black z-10 shadow-xl">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-black mb-1 tracking-tight">
+                        Welcome back, <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-200">{{ user.username }}</span>
+                    </h1>
+                    <p class="text-gray-400 font-medium">Ready to continue your training?</p>
+                    
+                    <div class="mt-4 flex flex-wrap gap-3 text-xs font-bold uppercase tracking-wider text-gray-500">
+                        <span class="bg-dark-800 px-3 py-1.5 rounded-lg border border-dark-700 text-white">
+                            <i class="fa-solid fa-id-card text-primary-500 mr-1.5"></i> ID: {{ user.id }}
+                        </span>
+                        <span class="bg-dark-800 px-3 py-1.5 rounded-lg border border-dark-700 text-white">
+                            <i class="fa-solid fa-envelope text-primary-500 mr-1.5"></i> {{ user.email }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-auto">
+                <a href="{% url 'course_list' %}" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-white text-dark-950 px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-primary-50 transition-colors">
+                    <i class="fa-solid fa-plus-circle text-primary-600"></i> Explore Courses
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-gray-50 pb-20 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 -mt-10 mb-12 relative z-20">
+            
+            <div class="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 border border-gray-100 hover:border-primary-200 transition-colors group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Enrolled Courses</p>
+                        <p class="text-3xl font-black text-dark-900 group-hover:text-primary-600 transition-colors">{{ enrollments.count }}</p>
+                    </div>
+                    <div class="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-open-reader text-primary-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 border border-gray-100 hover:border-blue-200 transition-colors group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">In Progress</p>
+                        <p class="text-3xl font-black text-dark-900 group-hover:text-blue-600 transition-colors">{{ in_progress_count|default:"0" }}</p>
+                    </div>
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-spinner text-blue-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 border border-gray-100 hover:border-green-200 transition-colors group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Completed</p>
+                        <p class="text-3xl font-black text-dark-900 group-hover:text-green-600 transition-colors">{{ completed_count|default:"0" }}</p>
+                    </div>
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-check-circle text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-6 border border-gray-100 hover:border-accent-200 transition-colors group">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">Certificates Earned</p>
+                        <p class="text-3xl font-black text-dark-900 group-hover:text-accent-600 transition-colors">{{ certificates_count|default:"0" }}</p>
+                    </div>
+                    <div class="w-14 h-14 bg-accent-50 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-award text-accent-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between mb-8 gap-4">
+            <h2 class="text-2xl md:text-3xl font-black text-dark-900 tracking-tight">Your Learning</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {% for enrollment in enrollments %}
+            <article class="bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col h-full overflow-hidden transform hover:-translate-y-1">
+                <div class="relative h-48 bg-dark-100 overflow-hidden">
+                    {% if enrollment.course.thumbnail %}
+                        <img src="{{ enrollment.course.thumbnail.url }}" 
+                             alt="{{ enrollment.course.title }}" 
+                             class="w-full h-full object-cover">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&h=400&fit=crop" 
+                             alt="{{ enrollment.course.title }}" 
+                             class="w-full h-full object-cover filter grayscale opacity-80">
+                    {% endif %}
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/20 to-transparent"></div>
+                    
+                    {% if enrollment.progress >= 100 %}
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-white/20">
+                            <i class="fa-solid fa-check"></i> Completed
+                        </div>
+                    {% else %}
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-dark-900 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-lg border border-white/50">
+                            {{ enrollment.progress|default:0|floatformat:0 }}% Done
+                        </div>
+                    {% endif %}
+                    
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-black text-white line-clamp-2 leading-tight drop-shadow-md">
+                            {{ enrollment.course.title }}
+                        </h3>
+                    </div>
+                </div>
+                
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Progress</span>
+                            <span class="text-xs font-black {% if enrollment.progress >= 100 %}text-green-600{% else %}text-primary-600{% endif %}">
+                                {{ enrollment.progress|default:0|floatformat:0 }}%
+                            </span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+                            <div class="{% if enrollment.progress >= 100 %}bg-green-500{% else %}bg-primary-600{% endif %} h-full rounded-full transition-all duration-1000" 
+                                 style="width: {{ enrollment.progress|default:0 }}%"></div>
+                        </div>
+                        <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mt-2">
+                            {{ enrollment.lessons_completed|default:0 }} / {{ enrollment.total_lessons|default:0 }} Lessons
+                        </p>
+                    </div>
+
+                    <div class="mt-auto pt-2 space-y-3">
+                        {% if enrollment.progress >= 100 %}
+                            <a href="#" class="w-full flex items-center justify-center gap-2 bg-green-50 text-green-700 hover:bg-green-600 hover:text-white border border-green-200 hover:border-green-600 py-3.5 rounded-xl transition-all font-bold text-sm">
+                                <i class="fa-solid fa-award text-lg"></i> Claim Certificate
+                            </a>
+                        {% else %}
+                            <a href="{% url 'course_detail' enrollment.course.slug %}" class="w-full flex items-center justify-center gap-2 bg-dark-950 hover:bg-primary-600 text-white py-3.5 rounded-xl transition-all font-bold shadow-md hover:shadow-lg text-sm">
+                                <i class="fa-solid fa-play"></i> Resume Learning
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            
+            <div class="col-span-full bg-white rounded-3xl shadow-sm border border-dashed border-gray-300 p-12 md:p-20 text-center">
+                <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-graduation-cap text-gray-400 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black text-dark-900 mb-3 tracking-tight">Your learning journey starts here</h3>
+                <p class="text-gray-500 font-medium mb-8 max-w-md mx-auto">You haven't enrolled in any courses yet. Browse our catalog and start building your career.</p>
+                <a href="{% url 'course_list' %}" class="inline-flex items-center gap-3 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg transform hover:-translate-y-1">
+                    <i class="fa-solid fa-compass"></i> Explore Courses
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if available_courses %}
+        <div class="pt-8 border-t border-gray-200">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-dark-900 tracking-tight">Recommended For You</h2>
+                    <p class="text-sm font-medium text-gray-500 mt-1">Enhance your skills with these highly-rated programs</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {% for course in available_courses|slice:":4" %}
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:border-primary-300 hover:shadow-md transition-all overflow-hidden flex flex-col sm:flex-row group">
+                    <div class="relative w-full sm:w-48 h-48 sm:h-auto flex-shrink-0 bg-dark-100">
+                        {% if course.thumbnail %}
+                            <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-full object-cover">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&h=300&fit=crop" alt="{{ course.title }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="p-6 flex flex-col justify-center flex-grow">
+                        <div class="text-[10px] font-bold text-primary-600 uppercase tracking-widest mb-1">Dawanks Auto Academy</div>
+                        <h3 class="text-lg font-black text-dark-900 mb-2 leading-tight group-hover:text-primary-600 transition-colors">{{ course.title }}</h3>
+                        <p class="text-sm text-gray-500 line-clamp-2 mb-4 font-medium">{{ course.description }}</p>
+                        
+                        <a href="{% url 'course_detail' course.slug %}" class="inline-flex items-center gap-2 text-dark-900 hover:text-primary-600 font-bold text-sm transition-colors mt-auto">
+                            View Curriculum <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

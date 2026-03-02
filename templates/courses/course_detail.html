@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ course.title }} - Dawanks{% endblock %}
+
+{% block content %}
+
+<section class="bg-dark-950 text-white py-16 border-b-4 border-accent-600 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-dark-950 via-dark-900 to-primary-900/20"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <nav class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-500 mb-8">
+            <a href="{% url 'core:landing_page' %}" class="hover:text-primary-400 transition-colors">Home</a>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <a href="{% url 'course_list' %}" class="hover:text-primary-400 transition-colors">Courses</a>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            <span class="text-primary-400">{{ course.title|truncatewords:5 }}</span>
+        </nav>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2 space-y-8">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="bg-accent-600 text-white text-xs font-black px-4 py-2 rounded-full uppercase tracking-widest shadow-md">
+                        <i class="fa-solid fa-certificate mr-1 text-white"></i> Certified Program
+                    </span>
+                    <span class="text-gray-400 text-sm font-semibold">
+                        <i class="fa-solid fa-clock mr-1 text-gray-500"></i> Updated {{ course.updated|date:"M Y"|default:course.created|date:"M Y" }}
+                    </span>
+                </div>
+                
+                <div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight tracking-tight">{{ course.title }}</h1>
+                    <p class="text-xl text-gray-300 leading-relaxed font-light">{{ course.description }}</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-dark-900/50 backdrop-blur border border-dark-700 rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-layer-group text-3xl text-primary-500 mb-3"></i>
+                        <div class="text-2xl font-black text-white">{{ course.modules.count }}</div>
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Modules</div>
+                    </div>
+                    <div class="bg-dark-900/50 backdrop-blur border border-dark-700 rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-video text-3xl text-accent-500 mb-3"></i>
+                        <div class="text-2xl font-black text-white">{{ total_lessons|default:"Comprehensive" }}</div>
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Lessons</div>
+                    </div>
+                    <div class="bg-dark-900/50 backdrop-blur border border-dark-700 rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-stopwatch text-3xl text-primary-500 mb-3"></i>
+                        <div class="text-2xl font-black text-white">Self Paced</div>
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Timeline</div>
+                    </div>
+                    <div class="bg-dark-900/50 backdrop-blur border border-dark-700 rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-signal text-3xl text-accent-500 mb-3"></i>
+                        <div class="text-2xl font-black text-white">All Levels</div>
+                        <div class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mt-1">Difficulty</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-1 relative z-20">
+                <div class="bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] overflow-hidden lg:sticky lg:top-28 border border-gray-100">
+                    <div class="relative h-60 bg-dark-100">
+                        {% if course.thumbnail %}
+                            <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-full object-cover">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&h=400&fit=crop" 
+                                 alt="{{ course.title }}" 
+                                 class="w-full h-full object-cover">
+                        {% endif %}
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950/80 to-transparent"></div>
+                    </div>
+                    
+                    <div class="p-8 space-y-6 bg-white">
+                        <div class="flex items-center gap-4 pb-6 border-b border-gray-100">
+                            <div class="w-14 h-14 rounded-full bg-accent-600 flex items-center justify-center text-white text-xl font-bold shadow-md">
+                                {{ course.owner.username|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-0.5">Lead Instructor</div>
+                                <div class="text-lg font-black text-dark-900 leading-tight">{{ course.owner.get_full_name|default:course.owner.username }}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-2">
+                            {% if user.is_authenticated %}
+                                {% if is_enrolled %}
+                                    <div class="bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-xl font-bold text-center mb-4 flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-check-circle text-green-600"></i> Already Enrolled
+                                    </div>
+                                    <a href="#curriculum" class="w-full inline-flex items-center justify-center gap-2 bg-dark-950 hover:bg-dark-800 text-white px-6 py-4 rounded-xl font-bold transition-all shadow-lg transform hover:-translate-y-0.5 text-lg">
+                                        <i class="fa-solid fa-play"></i> Go to Course content
+                                    </a>
+                                {% else %}
+                                    <a href="{% url 'student_enroll' course.slug %}" class="w-full inline-flex items-center justify-center gap-3 bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-500 hover:to-primary-600 text-white px-6 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary-600/30 transform hover:-translate-y-0.5 text-lg">
+                                        <i class="fa-solid fa-rocket"></i> Enroll Now
+                                    </a>
+                                {% endif %}
+                            {% else %}
+                                <a href="{% url 'login' %}?next={{ request.path }}" class="w-full inline-flex items-center justify-center gap-3 bg-dark-950 hover:bg-primary-600 text-white px-6 py-4 rounded-xl font-bold transition-all shadow-lg transform hover:-translate-y-0.5 text-lg">
+                                    <i class="fa-solid fa-right-to-bracket"></i> Login to Enroll
+                                </a>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="pt-2">
+                            <div class="text-xs font-bold text-dark-900 uppercase tracking-widest mb-4">This course includes:</div>
+                            <div class="space-y-3">
+                                <div class="flex items-start gap-3 text-sm text-dark-600 font-medium">
+                                    <i class="fa-solid fa-check text-primary-600 mt-0.5"></i>
+                                    <span>Practical hands-on training principles</span>
+                                </div>
+                                <div class="flex items-start gap-3 text-sm text-dark-600 font-medium">
+                                    <i class="fa-solid fa-check text-primary-600 mt-0.5"></i>
+                                    <span>Certificate of Completion</span>
+                                </div>
+                                <div class="flex items-start gap-3 text-sm text-dark-600 font-medium">
+                                    <i class="fa-solid fa-check text-primary-600 mt-0.5"></i>
+                                    <span>Full lifetime access to materials</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:w-2/3 space-y-12">
+            
+            <div id="learn" class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10">
+                <h2 class="text-2xl md:text-3xl font-black text-dark-900 mb-8 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center">
+                        <i class="fa-solid fa-lightbulb text-primary-600 text-lg"></i>
+                    </div>
+                    What You'll Learn
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                    <div class="flex items-start gap-3 text-dark-700 font-medium">
+                        <i class="fa-solid fa-check text-accent-600 text-lg mt-0.5"></i>
+                        <span>Comprehensive engine diagnostics and troubleshooting</span>
+                    </div>
+                    <div class="flex items-start gap-3 text-dark-700 font-medium">
+                        <i class="fa-solid fa-check text-accent-600 text-lg mt-0.5"></i>
+                        <span>Advanced electrical system repair techniques</span>
+                    </div>
+                    <div class="flex items-start gap-3 text-dark-700 font-medium">
+                        <i class="fa-solid fa-check text-accent-600 text-lg mt-0.5"></i>
+                        <span>Transmission maintenance and rebuild procedures</span>
+                    </div>
+                    <div class="flex items-start gap-3 text-dark-700 font-medium">
+                        <i class="fa-solid fa-check text-accent-600 text-lg mt-0.5"></i>
+                        <span>Industry-standard diagnostic tool usage</span>
+                    </div>
+                    <div class="flex items-start gap-3 text-dark-700 font-medium">
+                        <i class="fa-solid fa-check text-accent-600 text-lg mt-0.5"></i>
+                        <span>Safety protocols and workshop management</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="curriculum" class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="bg-dark-950 p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-primary-600">
+                    <h2 class="text-2xl md:text-3xl font-black text-white flex items-center gap-3">
+                        <i class="fa-solid fa-list-check text-primary-500"></i> Course Curriculum
+                    </h2>
+                    <span class="text-white text-xs font-black uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full border border-white/20">
+                        {{ course.modules.count }} Modules
+                    </span>
+                </div>
+                
+                <div class="divide-y divide-gray-100">
+                    {% for module in course.modules.all %}
+                    <details class="group" {% if forloop.first %}open{% endif %}>
+                        <summary class="flex justify-between items-center p-6 md:p-8 cursor-pointer list-none hover:bg-gray-50 transition-all select-none">
+                            <div class="flex items-start gap-5">
+                                <div class="w-12 h-12 bg-primary-50 rounded-xl flex items-center justify-center text-primary-600 font-black text-xl flex-shrink-0 group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                                    {{ forloop.counter }}
+                                </div>
+                                <div>
+                                    <div class="font-black text-dark-900 text-lg md:text-xl group-hover:text-primary-600 transition-colors leading-tight mb-1">
+                                        {{ module.title }}
+                                    </div>
+                                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest">
+                                        {{ module.lessons.count }} Lessons
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full border-2 border-gray-200 flex items-center justify-center group-hover:border-primary-500 transition-colors">
+                                <i class="fa-solid fa-plus text-gray-400 group-open:hidden group-hover:text-primary-600 transition-colors"></i>
+                                <i class="fa-solid fa-minus text-primary-600 hidden group-open:block"></i>
+                            </div>
+                        </summary>
+                        
+                        <div class="px-6 pb-8 md:px-8 bg-gray-50/50">
+                            <div class="space-y-2">
+                                {% for lesson in module.lessons.all %}
+                                {% if is_enrolled %}
+                                    <a href="{% url 'lesson_detail' course.slug lesson.id %}" class="flex items-center justify-between bg-white p-4 rounded-xl border border-gray-100 shadow-sm hover:border-primary-500 hover:shadow-md transition-all group/lesson">
+                                        <div class="flex items-center gap-4 text-dark-700 group-hover/lesson:text-primary-600">
+                                            <i class="fa-regular fa-circle-play text-primary-500 text-xl"></i>
+                                            <span class="font-bold">{{ lesson.title }}</span>
+                                        </div>
+                                        <div class="text-xs font-bold text-primary-600 bg-primary-50 px-3 py-1.5 rounded-lg opacity-0 group-hover/lesson:opacity-100 transition-opacity">
+                                            Watch Now
+                                        </div>
+                                    </a>
+                                {% else %}
+                                    <div class="flex items-center justify-between bg-white p-4 rounded-xl border border-gray-100">
+                                        <div class="flex items-center gap-4 text-dark-600">
+                                            <i class="fa-solid fa-lock text-gray-300"></i>
+                                            <span class="font-semibold">{{ lesson.title }}</span>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                                {% empty %}
+                                <p class="text-gray-400 text-sm font-medium italic py-4 pl-4 border-l-2 border-gray-200">Content being uploaded.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </details>
+                    {% empty %}
+                    <div class="p-16 text-center">
+                        <i class="fa-solid fa-hammer text-5xl text-gray-300 mb-4"></i>
+                        <h4 class="text-xl font-bold text-dark-900 mb-2">Curriculum Under Construction</h4>
+                        <p class="text-gray-500 font-medium">Instructors are finalizing the materials for this course.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10">
+                <h3 class="text-2xl font-black text-dark-900 mb-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent-50 flex items-center justify-center">
+                        <i class="fa-solid fa-clipboard-list text-accent-600 text-lg"></i>
+                    </div>
+                    Requirements
+                </h3>
+                <ul class="space-y-4 text-dark-600 font-medium">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle text-gray-300 text-[8px] mt-2"></i>
+                        <span>Basic understanding of general mechanics</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle text-gray-300 text-[8px] mt-2"></i>
+                        <span>Willingness to participate in active practical sessions</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle text-gray-300 text-[8px] mt-2"></i>
+                        <span>Safety equipment (provided on site during training)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

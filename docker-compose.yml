@@ -1,0 +1,121 @@
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: dawanks_db
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${DB_NAME:-dawanks_db}
+      - POSTGRES_USER=${DB_USER:-dawanks_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-changeme123}
+    networks:
+      - dawanks_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-dawanks_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: dawanks_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - dawanks_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Django Web Application
+  web:
+    build: .
+    container_name: dawanks_web
+    restart: unless-stopped
+    command: gunicorn --bind 0.0.0.0:8000 --workers 4 --threads 2 --timeout 120 --access-logfile - --error-logfile - config.wsgi:application
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+    environment:
+      - DEBUG=${DEBUG:-False}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-training.dawankauto.com}
+      # Individual DB variables
+      - DB_NAME=${DB_NAME:-dawanks_db}
+      - DB_USER=${DB_USER:-dawanks_user}
+      - DB_PASSWORD=${DB_PASSWORD:-changeme123}
+      - DB_HOST=db
+      - DB_PORT=5432
+      # DATABASE_URL as fallback
+      - DATABASE_URL=postgresql://${DB_USER:-dawanks_user}:${DB_PASSWORD:-changeme123}@db:5432/${DB_NAME:-dawanks_db}
+      - REDIS_URL=redis://redis:6379/0
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-https://training.dawankauto.com}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dawanks_network
+      - traefik-public
+    labels:
+      # Enable Traefik
+      - "traefik.enable=true"
+      
+      # Docker Network
+      - "traefik.docker.network=traefik-public"
+      
+      # HTTP Router - Redirect to HTTPS
+      - "traefik.http.routers.dawanks-http.rule=Host(`training.dawankauto.com`)"
+      - "traefik.http.routers.dawanks-http.entrypoints=web"
+      - "traefik.http.routers.dawanks-http.middlewares=dawanks-redirect-https"
+      
+      # HTTPS Router
+      - "traefik.http.routers.dawanks-https.rule=Host(`training.dawankauto.com`)"
+      - "traefik.http.routers.dawanks-https.entrypoints=websecure"
+      - "traefik.http.routers.dawanks-https.tls=true"
+      - "traefik.http.routers.dawanks-https.tls.certresolver=myresolver"
+      - "traefik.http.routers.dawanks-https.service=dawanks-service"
+      - "traefik.http.routers.dawanks-https.middlewares=dawanks-headers,dawanks-compress"
+      
+      # Middleware - Redirect HTTP to HTTPS
+      - "traefik.http.middlewares.dawanks-redirect-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.dawanks-redirect-https.redirectscheme.permanent=true"
+      
+      # Middleware - Security Headers
+      - "traefik.http.middlewares.dawanks-headers.headers.customrequestheaders.X-Forwarded-Proto=https"
+      - "traefik.http.middlewares.dawanks-headers.headers.customresponseheaders.X-Frame-Options=SAMEORIGIN"
+      - "traefik.http.middlewares.dawanks-headers.headers.customresponseheaders.X-Content-Type-Options=nosniff"
+      - "traefik.http.middlewares.dawanks-headers.headers.customresponseheaders.Referrer-Policy=strict-origin-when-cross-origin"
+      - "traefik.http.middlewares.dawanks-headers.headers.customresponseheaders.Permissions-Policy=geolocation=(), microphone=(), camera=()"
+      - "traefik.http.middlewares.dawanks-headers.headers.sslredirect=true"
+      - "traefik.http.middlewares.dawanks-headers.headers.stsSeconds=31536000"
+      - "traefik.http.middlewares.dawanks-headers.headers.stsIncludeSubdomains=true"
+      - "traefik.http.middlewares.dawanks-headers.headers.stsPreload=true"
+      
+      # Middleware - Compression
+      - "traefik.http.middlewares.dawanks-compress.compress=true"
+      
+      # Service
+      - "traefik.http.services.dawanks-service.loadbalancer.server.port=8000"
+
+volumes:
+  postgres_data:
+    name: dawanks_postgres_data
+  redis_data:
+    name: dawanks_redis_data
+
+networks:
+  dawanks_network:
+    name: dawanks_network
+    driver: bridge
+  traefik-public:
+    external: true

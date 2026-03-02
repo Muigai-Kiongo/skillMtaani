@@ -1,0 +1,849 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Command Center - Dawanks Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    /* Custom Dashboard Enhancements */
+    .dashboard-header-card {
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .dashboard-header-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+    
+    .small-box {
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .small-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+    }
+    
+    .small-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    
+    .small-box:hover::before {
+        transform: translateX(100%);
+    }
+    
+    .info-box {
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        border: none;
+    }
+    
+    .info-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+        border-bottom: 2px solid #3b82f6;
+        font-weight: 700;
+        padding: 15px 20px;
+        border-radius: 16px 16px 0 0 !important;
+    }
+    
+    .alert {
+        border-radius: 12px;
+        border-left: 4px solid;
+        animation: slideIn 0.5s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    .list-group-item {
+        transition: all 0.3s ease;
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .list-group-item:hover {
+        background: linear-gradient(90deg, #f8fafc, transparent);
+        transform: translateX(5px);
+    }
+    
+    .badge-custom {
+        animation: bounceIn 0.6s ease;
+    }
+    
+    @keyframes bounceIn {
+        0% { transform: scale(0.3); opacity: 0; }
+        50% { transform: scale(1.05); }
+        70% { transform: scale(0.9); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .btn {
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255,255,255,0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s ease, height 0.6s ease;
+    }
+    
+    .btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .progress {
+        height: 10px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .progress-bar {
+        border-radius: 10px;
+        animation: progressAnimation 2s ease;
+    }
+    
+    @keyframes progressAnimation {
+        from { width: 0; }
+    }
+    
+    .stat-icon {
+        font-size: 50px;
+        opacity: 0.3;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .top-performer-card {
+        background: linear-gradient(135deg, #f8fafc, #ffffff);
+        border-left: 4px solid #3b82f6;
+        transition: all 0.3s ease;
+    }
+    
+    .top-performer-card:hover {
+        background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+        transform: translateX(8px);
+    }
+    
+    .quick-action-icon {
+        font-size: 20px;
+        margin-right: 8px;
+    }
+    
+    /* Chart container styling */
+    #trendsChart {
+        animation: fadeIn 1s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Tooltip styling */
+    [data-toggle="tooltip"] {
+        cursor: help;
+    }
+    
+    /* Loading animation */
+    .loading-shimmer {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content_title %}
+    <h1 class="m-0">🎓 Dawanks Command Center</h1>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Dashboard Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card dashboard-header-card">
+                <div class="card-body text-white p-4" style="position: relative; z-index: 1;">
+                    <h2 class="mb-2" style="font-weight: 800;">
+                        🎓 Welcome to Dawanks Command Center
+                        <span class="badge badge-light text-primary ml-2" style="font-size: 14px;">Live</span>
+                    </h2>
+                    <p class="mb-0">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Real-time analytics and system overview
+                        <span class="mx-2">|</span>
+                        <i class="fas fa-clock mr-2"></i>
+                        Last updated: {% now "F d, Y - g:i A" %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Alerts -->
+    {% if alerts %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>
+                        Alerts & Notifications
+                        <span class="badge badge-danger ml-2">{{ alerts|length }}</span>
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for alert in alerts %}
+                    <div class="alert alert-{{ alert.type }} d-flex align-items-center" role="alert">
+                        <span style="font-size: 24px; margin-right: 15px;">{{ alert.icon }}</span>
+                        <div class="flex-grow-1">
+                            <strong>{{ alert.message }}</strong>
+                        </div>
+                        <a href="{{ alert.url }}" class="btn btn-sm btn-outline-{{ alert.type }}">
+                            {{ alert.action }} <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Main Statistics -->
+    <div class="row mb-4">
+        <!-- Users -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="small-box" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                <div class="inner text-white p-3">
+                    <h3 class="mb-2">{{ total_users|floatformat:0|intcomma }}</h3>
+                    <p class="mb-0">Total Users</p>
+                    <i class="fas fa-users stat-icon"></i>
+                </div>
+                <a href="{% url 'admin:users_user_changelist' %}" class="small-box-footer text-white d-block p-2">
+                    <i class="fas fa-eye mr-2"></i>View Users <i class="fas fa-arrow-circle-right float-right mt-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Students -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="small-box" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <div class="inner text-white p-3">
+                    <h3 class="mb-2">{{ total_students|floatformat:0|intcomma }}</h3>
+                    <p class="mb-0">Students</p>
+                    <i class="fas fa-user-graduate stat-icon"></i>
+                </div>
+                <a href="{% url 'admin:users_user_changelist' %}?is_student__exact=1" class="small-box-footer text-white d-block p-2">
+                    <i class="fas fa-check-circle mr-2"></i>Active: {{ active_users_this_week }} <i class="fas fa-arrow-circle-right float-right mt-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Courses -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="small-box" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <div class="inner text-white p-3">
+                    <h3 class="mb-2">{{ total_courses|floatformat:0 }}</h3>
+                    <p class="mb-0">Total Courses</p>
+                    <i class="fas fa-book stat-icon"></i>
+                </div>
+                <a href="{% url 'admin:courses_course_changelist' %}" class="small-box-footer text-white d-block p-2">
+                    <i class="fas fa-check-double mr-2"></i>{{ published_courses }} Published <i class="fas fa-arrow-circle-right float-right mt-1"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Enrollments -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="small-box" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                <div class="inner text-white p-3">
+                    <h3 class="mb-2">{{ active_enrollments|floatformat:0|intcomma }}</h3>
+                    <p class="mb-0">Active Enrollments</p>
+                    <i class="fas fa-graduation-cap stat-icon"></i>
+                </div>
+                <a href="{% url 'admin:courses_enrollment_changelist' %}" class="small-box-footer text-white d-block p-2">
+                    <i class="fas fa-arrow-up mr-2"></i>+{{ new_enrollments_this_month }} This Month <i class="fas fa-arrow-circle-right float-right mt-1"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Financial Statistics -->
+    <div class="row mb-4">
+        <!-- Revenue -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="info-box" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">
+                <span class="info-box-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="fas fa-money-bill-wave"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text font-weight-bold">Total Revenue</span>
+                    <span class="info-box-number">KES {{ total_revenue|floatformat:0|intcomma }}</span>
+                    <div class="progress mt-2">
+                        <div class="progress-bar" style="width: 100%; background: rgba(255,255,255,0.4);"></div>
+                    </div>
+                    <span class="progress-description mt-1">
+                        <i class="fas fa-arrow-up mr-1"></i>
+                        +KES {{ revenue_this_month|floatformat:0|intcomma }} this month
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Outstanding -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="info-box" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white;">
+                <span class="info-box-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text font-weight-bold">Outstanding Balance</span>
+                    <span class="info-box-number">KES {{ outstanding_balance|floatformat:0|intcomma }}</span>
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-warning" style="width: 70%;"></div>
+                    </div>
+                    <span class="progress-description mt-1">
+                        <i class="fas fa-hourglass-half mr-1"></i>
+                        Pending collection
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Completion Rate -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="info-box" style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white;">
+                <span class="info-box-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="fas fa-chart-line"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text font-weight-bold">Avg Completion</span>
+                    <span class="info-box-number">{{ avg_completion|floatformat:1 }}%</span>
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-success" style="width: {{ avg_completion }}%;"></div>
+                    </div>
+                    <span class="progress-description mt-1">
+                        <i class="fas fa-trophy mr-1"></i>
+                        Course completion rate
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exam Score -->
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="info-box" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white;">
+                <span class="info-box-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="fas fa-award"></i>
+                </span>
+                <div class="info-box-content">
+                    <span class="info-box-text font-weight-bold">Avg Exam Score</span>
+                    <span class="info-box-number">{{ avg_exam_score|floatformat:1 }}%</span>
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-info" style="width: {{ avg_exam_score }}%;"></div>
+                    </div>
+                    <span class="progress-description mt-1">
+                        <i class="fas fa-star mr-1"></i>
+                        Average performance
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts and Recent Activity -->
+    <div class="row mb-4">
+        <!-- Trends Chart -->
+        <div class="col-lg-8 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-area mr-2"></i>
+                        Enrollment & Revenue Trends
+                        <span class="badge badge-info ml-2">Last 6 Months</span>
+                    </h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="trendsChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Courses -->
+        <div class="col-lg-4 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-trophy mr-2"></i>
+                        Top Courses
+                    </h3>
+                </div>
+                <div class="card-body p-2">
+                    {% for course in top_courses %}
+                    <div class="d-flex align-items-center mb-3 p-3 top-performer-card" style="border-radius: 12px;">
+                        <div class="mr-3">
+                            <span class="badge badge-{% if forloop.counter == 1 %}warning{% elif forloop.counter == 2 %}secondary{% else %}info{% endif %} badge-custom" style="font-size: 18px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                {% if forloop.counter == 1 %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}{% endif %}
+                            </span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <strong class="d-block">{{ course.title|truncatechars:35 }}</strong>
+                            <small class="text-muted">
+                                <i class="fas fa-users mr-1"></i>
+                                {{ course.enrollment_count }} enrollments
+                            </small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
+                        No data available
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activities -->
+    <div class="row mb-4">
+        <!-- Recent Enrollments -->
+        <div class="col-lg-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Recent Enrollments
+                        <span class="badge badge-success ml-2">{{ recent_enrollments|length }}</span>
+                    </h3>
+                </div>
+                <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        {% for enrollment in recent_enrollments %}
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <div class="mr-3">
+                                <span class="badge badge-primary" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 18px; font-weight: bold;">
+                                    {{ enrollment.student.username|slice:":1"|upper }}
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong class="d-block">{{ enrollment.student.username }}</strong>
+                                <small class="text-muted">
+                                    <i class="fas fa-book mr-1"></i>
+                                    {{ enrollment.course.title|truncatechars:45 }}
+                                </small>
+                            </div>
+                            <div class="text-right">
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    {{ enrollment.enrolled_date|timesince }} ago
+                                </small>
+                            </div>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted py-5">
+                            <i class="fas fa-inbox fa-3x mb-3 d-block" style="opacity: 0.3;"></i>
+                            No recent enrollments
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Payments -->
+        <div class="col-lg-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-credit-card mr-2"></i>
+                        Recent Payments
+                        <span class="badge badge-success ml-2">{{ recent_payments|length }}</span>
+                    </h3>
+                </div>
+                <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        {% for payment in recent_payments %}
+                        <li class="list-group-item d-flex align-items-center py-3">
+                            <div class="mr-3">
+                                <span class="badge badge-success" style="width: 45px; height: 45px; display: flex; align-items-center; justify-content: center; border-radius: 50%; font-size: 18px; font-weight: bold;">
+                                    {{ payment.fee.student.username|slice:":1"|upper }}
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong class="d-block text-success">
+                                    <i class="fas fa-money-bill-wave mr-1"></i>
+                                    KES {{ payment.amount|floatformat:0|intcomma }}
+                                </strong>
+                                <small class="text-muted">
+                                    {{ payment.fee.student.username }} - {{ payment.get_payment_method_display }}
+                                </small>
+                            </div>
+                            <div class="text-right">
+                                <small class="text-muted d-block">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    {{ payment.payment_date|timesince }} ago
+                                </small>
+                            </div>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted py-5">
+                            <i class="fas fa-inbox fa-3x mb-3 d-block" style="opacity: 0.3;"></i>
+                            No recent payments
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Top Performers -->
+    <div class="row mb-4">
+        <!-- Top Students -->
+        <div class="col-lg-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-star mr-2"></i>
+                        Top Students
+                        <span class="badge badge-warning ml-2">Top 5</span>
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for student in top_students %}
+                    <div class="mb-3 p-3 top-performer-card" style="border-radius: 12px;">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge badge-{% if forloop.counter == 1 %}warning{% elif forloop.counter == 2 %}secondary{% else %}info{% endif %} badge-custom mr-2" style="font-size: 16px; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                {% if forloop.counter == 1 %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}{% endif %}
+                            </span>
+                            <strong class="flex-grow-1">{{ student.student__username }}</strong>
+                            <span class="badge badge-success">{{ student.avg_progress|floatformat:1 }}%</span>
+                        </div>
+                        <small class="text-muted d-block mb-2">
+                            <i class="fas fa-chart-line mr-1"></i>
+                            {{ student.avg_progress|floatformat:1 }}% avg progress
+                            <span class="mx-2">|</span>
+                            <i class="fas fa-check-circle mr-1"></i>
+                            {{ student.completed_count }} completed
+                        </small>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ student.avg_progress }}%;" aria-valuenow="{{ student.avg_progress }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
+                        No data available
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Top Instructors -->
+        <div class="col-lg-6 mb-3">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-chalkboard-teacher mr-2"></i>
+                        Top Instructors
+                        <span class="badge badge-primary ml-2">Top 5</span>
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {% for instructor in top_instructors %}
+                    <div class="d-flex align-items-center mb-3 p-3 top-performer-card" style="border-radius: 12px;">
+                        <div class="mr-3">
+                            <span class="badge badge-{% if forloop.counter == 1 %}warning{% elif forloop.counter == 2 %}secondary{% else %}info{% endif %} badge-custom" style="font-size: 18px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                                {% if forloop.counter == 1 %}🥇{% elif forloop.counter == 2 %}🥈{% elif forloop.counter == 3 %}🥉{% else %}{{ forloop.counter }}{% endif %}
+                            </span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <strong class="d-block">{{ instructor.owner__username }}</strong>
+                            <small class="text-muted">
+                                <i class="fas fa-book mr-1"></i>
+                                {{ instructor.course_count }} courses
+                                <span class="mx-2">|</span>
+                                <i class="fas fa-users mr-1"></i>
+                                {{ instructor.total_students }} students
+                            </small>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted py-4">
+                        <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
+                        No data available
+                    </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-bolt mr-2"></i>
+                        Quick Actions
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:courses_course_add' %}" class="btn btn-primary btn-block py-3">
+                                <i class="fas fa-plus-circle quick-action-icon"></i>
+                                <span class="d-block mt-1">Add Course</span>
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:users_user_add' %}" class="btn btn-success btn-block py-3">
+                                <i class="fas fa-user-plus quick-action-icon"></i>
+                                <span class="d-block mt-1">Add User</span>
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:courses_enrollment_changelist' %}" class="btn btn-info btn-block py-3">
+                                <i class="fas fa-list-alt quick-action-icon"></i>
+                                <span class="d-block mt-1">Enrollments</span>
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:finance_payment_changelist' %}" class="btn btn-warning btn-block py-3">
+                                <i class="fas fa-credit-card quick-action-icon"></i>
+                                <span class="d-block mt-1">Payments</span>
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:courses_course_changelist' %}" class="btn btn-secondary btn-block py-3">
+                                <i class="fas fa-book-open quick-action-icon"></i>
+                                <span class="d-block mt-1">Courses</span>
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                            <a href="{% url 'admin:users_user_changelist' %}" class="btn btn-dark btn-block py-3">
+                                <i class="fas fa-users-cog quick-action-icon"></i>
+                                <span class="d-block mt-1">Users</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script>
+    // Trends Chart with enhanced styling
+    const ctx = document.getElementById('trendsChart');
+    if (ctx) {
+        new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: {{ months_data|safe }},
+                datasets: [
+                    {
+                        label: 'Enrollments',
+                        data: {{ enrollments_data|safe }},
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    },
+                    {
+                        label: 'Revenue (KES)',
+                        data: {{ revenue_data|safe }},
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y1',
+                        borderWidth: 3,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 15,
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: {
+                            size: 14,
+                            weight: 'bold'
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        cornerRadius: 8
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Enrollments',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Revenue (KES)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // Initialize tooltips if Bootstrap is available
+    if (typeof $  !== 'undefined') {
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    }
+</script>
+{% endblock %}
